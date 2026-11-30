@@ -45,7 +45,7 @@ export const DEFAULT_COMPAT: CompatConfig = {
 // ---------------------------------------------------------------------------
 
 // @model-meta:begin — 由 scripts/sync-model-meta.mjs 从 canonical gist 生成,勿手改
-// canonical: gist b8931f4c @ 9d2d806d · 152 models
+// canonical: gist b8931f4c @ 0fbadb5b · 152 models
 export const KNOWN_MODELS: Record<string, ModelMeta> = {
   "deepseek-chat": {
     contextWindow: 128000,
@@ -1082,7 +1082,22 @@ export const KNOWN_MODELS: Record<string, ModelMeta> = {
   },
   "hy3-preview": { contextWindow: 262144, maxTokens: 16384, reasoning: false },
   "hy3": { contextWindow: 262144, maxTokens: 16384, reasoning: false },
-  "hy4": { contextWindow: 262144, maxTokens: 16384, reasoning: false },
+  "hy4": {
+    contextWindow: 1048576,
+    maxTokens: 65536,
+    reasoning: true,
+    input: ["text", "image"],
+    cost: { input: 6, output: 18, cacheRead: 0.3, cacheWrite: 0 },
+    compat: { supportsReasoningEffort: true },
+    thinkingLevelMap: {
+      off: "no_think",
+      minimal: "high",
+      low: "high",
+      medium: "high",
+      high: "high",
+      xhigh: "high",
+    },
+  },
   "hy4-flash": {
     contextWindow: 1048576,
     maxTokens: 65536,
