@@ -181,7 +181,7 @@ const QWEN_COMPAT: Record<string, unknown> = {
 // magene /models 端点不返回这些元数据，必须显式声明；新增模型两处都要加。
 // 优先级：用户 override 文件 > 本表 > 正则推断 > DEFAULT_META。
 // @model-meta:begin — 由 scripts/sync-model-meta.mjs 从 canonical gist 生成,勿手改
-// canonical: gist b8931f4c @ 0fbadb5b · 152 models
+// canonical: gist b8931f4c @ 5801cb0a · 153 models
 export const KNOWN_MODELS: Record<string, MageneModelMeta> = {
   "deepseek-chat": {
     contextWindow: 128000,
@@ -1266,13 +1266,30 @@ export const KNOWN_MODELS: Record<string, MageneModelMeta> = {
       xhigh: "high",
     },
   },
+  "step-5": {
+    name: "Step 5 (StepFun)",
+    contextWindow: 1048576,
+    maxTokens: 65536,
+    reasoning: true,
+    input: ["text", "image"],
+    cost: { input: 7, output: 20, cacheRead: 0.7, cacheWrite: 0 },
+    compat: { supportsReasoningEffort: true },
+    thinkingLevelMap: {
+      off: null,
+      minimal: "low",
+      low: "low",
+      medium: "medium",
+      high: "high",
+      xhigh: "xhigh",
+    },
+  },
   "step-5-preview": {
     name: "Step 5 Preview (StepFun)",
     contextWindow: 1048576,
     maxTokens: 65536,
     reasoning: true,
     input: ["text", "image"],
-    cost: { input: 7, output: 20, cacheRead: 0.35, cacheWrite: 0 },
+    cost: { input: 7, output: 20, cacheRead: 0.7, cacheWrite: 0 },
     thinkingLevelMap: {
       off: null,
       minimal: "low",
