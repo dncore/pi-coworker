@@ -181,7 +181,7 @@ const QWEN_COMPAT: Record<string, unknown> = {
 // magene /models 端点不返回这些元数据，必须显式声明；新增模型两处都要加。
 // 优先级：用户 override 文件 > 本表 > 正则推断 > DEFAULT_META。
 // @model-meta:begin — 由 scripts/sync-model-meta.mjs 从 canonical gist 生成,勿手改
-// canonical: gist b8931f4c @ 5801cb0a · 153 models
+// canonical: gist b8931f4c @ b981f417 · 157 models
 export const KNOWN_MODELS: Record<string, MageneModelMeta> = {
   "deepseek-chat": {
     contextWindow: 128000,
@@ -962,6 +962,18 @@ export const KNOWN_MODELS: Record<string, MageneModelMeta> = {
     reasoning: true,
     input: ["text", "image"],
   },
+  "claude-sonnet-5.6": {
+    contextWindow: 1000000,
+    maxTokens: 128000,
+    reasoning: true,
+    input: ["text", "image"],
+  },
+  "claude-opus-5.6": {
+    contextWindow: 1000000,
+    maxTokens: 128000,
+    reasoning: true,
+    input: ["text", "image"],
+  },
   "gpt-4o": {
     contextWindow: 128000,
     maxTokens: 16384,
@@ -1074,6 +1086,22 @@ export const KNOWN_MODELS: Record<string, MageneModelMeta> = {
       xhigh: "xhigh",
     },
   },
+  "gpt-6.3-astra": {
+    contextWindow: 1050000,
+    maxTokens: 128000,
+    reasoning: true,
+    input: ["text", "image"],
+    cost: { input: 8, output: 40, cacheRead: 0.4, cacheWrite: 10 },
+    compat: { supportsReasoningEffort: true, maxTokensField: "max_completion_tokens" },
+    thinkingLevelMap: {
+      off: "low",
+      minimal: "low",
+      low: "low",
+      medium: "medium",
+      high: "high",
+      xhigh: "xhigh",
+    },
+  },
   "gemini-2.5-pro-preview": {
     contextWindow: 1048576,
     maxTokens: 65536,
@@ -1176,6 +1204,20 @@ export const KNOWN_MODELS: Record<string, MageneModelMeta> = {
     thinkingLevelMap: {
       off: null,
       minimal: "low",
+      low: "low",
+      medium: "medium",
+      high: "high",
+      xhigh: "xhigh",
+    },
+  },
+  "gemini-helium": {
+    contextWindow: 1048576,
+    maxTokens: 65536,
+    reasoning: true,
+    input: ["text", "image"],
+    thinkingLevelMap: {
+      off: null,
+      minimal: "minimal",
       low: "low",
       medium: "medium",
       high: "high",
